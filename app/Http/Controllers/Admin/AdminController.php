@@ -3,17 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Product;
 use App\Models\User;
+use App\Models\Product;
+use App\Models\Distributor;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     public function dashboard()
     {
-        $products = Product::count();
-        $users = User::count();
+        $totalUsers = User::count();
+        $totalProducts = Product::count();
+        $distributors = Distributor::all();
 
-        return view('pages.admin.index', compact('products', 'users'));
+        return view('pages.admin.dashboard', compact('totalUsers', 'totalProducts', 'distributors'));
     }
 }

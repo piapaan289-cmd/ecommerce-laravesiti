@@ -22,6 +22,11 @@
 
     <!-- Site Title -->
     <title>Merch Store</title>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('user.flash.sale') }}">
+            <i class="fas fa-bolt"></i> Flash Sale
+        </a>
+    </li>
 
     @include('layouts.user.style')
 

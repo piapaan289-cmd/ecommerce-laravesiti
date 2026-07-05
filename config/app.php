@@ -70,7 +70,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+   'timezone' => 'Asia/Jakarta', // WIB (UTC+7),
 
     /*
     |--------------------------------------------------------------------------
@@ -180,9 +180,10 @@ return [
     | the aliases are "lazy" loaded so they don't hinder performance.
     |
     */
-
+    'Alert' => RealRashid\SweetAlert\Facades\Alert::class,
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
+    RealRashid\SweetAlert\SweetAlertServiceProvider::class,
 
 ];

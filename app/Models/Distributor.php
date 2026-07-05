@@ -6,7 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Distributor extends Model
 {
-    protected $table = 'distributors';
+    protected $fillable = [
+        'name',
+        'address',
+        'phone',
+        'email'
+    ];
 
-    protected $guarded = [];
+    // Relasi ke Product
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'id_distributor');
+    }
 }

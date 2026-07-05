@@ -11,15 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-             $table->bigInteger('point');
-            $table->rememberToken();
-            $table->timestamps();
+        Schema::table('users', function (Blueprint $table) {
+            // Tambahkan kolom role
+            $table->enum('role', ['admin', 'user'])->default('user')->after('email');
+            // Tambahkan kolom point jika belum ada
+            $table->integer('point')->default(0)->after('role');
         });
     }
 
@@ -28,6 +24,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('role');
+            $table->dropColumn('point');
+        });
     }
 };
