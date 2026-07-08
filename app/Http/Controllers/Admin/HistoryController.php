@@ -9,29 +9,23 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class HistoryController extends Controller
 {
-    /**
-     * Menampilkan semua history pembelian
-     */
     public function index()
     {
         $data = DB::table('histories')
             ->join('users', 'histories.id_user', '=', 'users.id')
             ->join('products', 'histories.id_product', '=', 'products.id')
-            ->select('histories.*', 'users.name', 'products.name as nama_produk', 'products.price')
+            ->select('histories.*', 'users.name as user_name', 'products.name as product_name')
             ->get();
 
         return view('pages.admin.history.index', compact('data'));
     }
 
-    /**
-     * Menampilkan detail history pembelian
-     */
     public function detail($id)
     {
         $data = DB::table('histories')
             ->join('users', 'histories.id_user', '=', 'users.id')
             ->join('products', 'histories.id_product', '=', 'products.id')
-            ->select('histories.*', 'users.name', 'products.name as nama_produk', 'products.price', 'products.category', 'products.description')
+            ->select('histories.*', 'users.name as user_name', 'products.name as product_name', 'products.price', 'products.category', 'products.description')
             ->where('histories.id', '=', $id)
             ->first();
 

@@ -11,29 +11,19 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class DistributorController extends Controller
 {
-    /**
-     * Menampilkan daftar distributor
-     */
     public function index()
     {
         $distributors = Distributor::all();
         return view('pages.admin.distributor.index', compact('distributors'));
     }
 
-    /**
-     * Menampilkan form tambah distributor
-     */
     public function create()
     {
         return view('pages.admin.distributor.create');
     }
 
-    /**
-     * Menyimpan data distributor baru
-     */
     public function store(Request $request)
     {
-        // Validasi dengan nama kolom yang BENAR
         $request->validate([
             'name' => 'required|string|max:255',
             'address' => 'required|string|max:255',
@@ -41,7 +31,6 @@ class DistributorController extends Controller
             'email' => 'required|email|unique:distributors,email',
         ]);
 
-        // Simpan dengan nama kolom yang BENAR
         Distributor::create([
             'name' => $request->name,
             'address' => $request->address,
@@ -53,18 +42,12 @@ class DistributorController extends Controller
         return redirect()->route('admin.distributor');
     }
 
-    /**
-     * Menampilkan form edit distributor
-     */
     public function edit($id)
     {
         $distributor = Distributor::findOrFail($id);
         return view('pages.admin.distributor.edit', compact('distributor'));
     }
 
-    /**
-     * Mengupdate data distributor
-     */
     public function update(Request $request, $id)
     {
         $distributor = Distributor::findOrFail($id);
@@ -87,9 +70,6 @@ class DistributorController extends Controller
         return redirect()->route('admin.distributor');
     }
 
-    /**
-     * Menghapus data distributor
-     */
     public function delete($id)
     {
         $distributor = Distributor::findOrFail($id);
@@ -101,40 +81,50 @@ class DistributorController extends Controller
 
     /**
      * IMPORT DATA DARI EXCEL/CSV
+     * (HANYA SATU METHOD import)
      */
     public function import(Request $request)
-    {
-        $request->validate([
-            'file' => 'required|mimes:xlsx,xls,csv|max:2048'
-        ]);
+{
+    $request->validate([
+        'file' => 'required|mimes:csv,txt|max:2048'
+    ]);
 
-        try {
-            $file = $request->file('file');
-            $rows = SimpleExcelReader::create($file)->getRows();
+    try {
+        $file = $request->file('file');
+        $handle = fopen($file->getRealPath(), 'r');
+        
+        // Baca header
+        $header = fgetcsv($handle);
+        
+        $imported = 0;
+        
+        while (($row = fgetcsv($handle)) !== false) {
+            // Gabungkan header dengan row
+            $data = array_combine($header, $row);
             
-            $imported = 0;
-            
-            foreach ($rows as $row) {
-                Distributor::create([
-                    'name' => $row['name'] ?? $row['nama_distributor'] ?? '',
-                    'address' => $row['address'] ?? $row['alamat'] ?? '',
-                    'phone' => $row['phone'] ?? $row['kontak'] ?? '',
-                    'email' => $row['email'] ?? '',
-                ]);
-                $imported++;
-            }
-            
-            Alert::success('Berhasil!', "$imported data distributor berhasil diimport!");
-        } catch (\Exception $e) {
-            Alert::error('Gagal!', 'Terjadi kesalahan: ' . $e->getMessage());
+            Distributor::create([
+                'name' => $data['name'] ?? $data['nama_distributor'] ?? '',
+                'address' => $data['address'] ?? $data['alamat'] ?? '',
+                'phone' => $data['phone'] ?? $data['kontak'] ?? '',
+                'email' => $data['email'] ?? '',
+            ]);
+            $imported++;
         }
         
-        return redirect()->back();
+        fclose($handle);
+        
+        if ($imported > 0) {
+            Alert::success('Berhasil!', "$imported data distributor berhasil diimport!");
+        } else {
+            Alert::warning('Perhatian!', 'Tidak ada data yang diimport!');
+        }
+        
+    } catch (\Exception $e) {
+        Alert::error('Gagal!', 'Error: ' . $e->getMessage());
     }
-
-    /**
-     * EXPORT DATA KE PDF
-     */
+    
+    return redirect()->back();
+}
     public function export()
     {
         $distributors = Distributor::all();

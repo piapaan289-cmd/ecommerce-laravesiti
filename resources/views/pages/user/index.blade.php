@@ -3,198 +3,419 @@
 @section('content')
 
 <style>
+/* ============================================
+   MINIMAL DESIGN SYSTEM
+   Palette: ink #1C1C1C, paper #FAFAF8, line #E7E5E0,
+            muted #8A8A8A, accent #3D5A80
+============================================ */
+
+:root {
+    --ink: #1c1c1c;
+    --paper: #fafaf8;
+    --line: #e7e5e0;
+    --muted: #8a8a8a;
+    --accent: #3d5a80;
+    --accent-soft: #eef2f6;
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.section-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+}
+
+/* ----- HERO ----- */
+.premium-hero {
+    background: var(--paper);
+    padding: 100px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+.hero-title .highlight {
+    color: var(--accent);
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-hero-primary:hover {
+    opacity: 0.85;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-hero-secondary:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.hero-image-wrapper img {
+    width: 100%;
+    max-width: 520px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 44px;
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+.hero-stats .stat-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+}
+
+.hero-stats .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ----- SECTION TITLE ----- */
+.section-title-premium {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title-premium h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+}
+
+.section-title-premium h2 .highlight {
+    color: var(--accent);
+}
+
+.section-title-premium p {
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto;
+    font-size: 0.98rem;
+}
+
+/* ----- PRODUCT CARDS ----- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.product-card-premium {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    position: relative;
+}
+
+.product-card-premium:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+}
+
+.product-card-premium .card-image {
+    position: relative;
+    background: var(--paper);
+    padding: 24px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.product-card-premium .card-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-card-premium .flash-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--ink);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.product-card-premium .discount-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.product-card-premium .card-body {
+    padding: 20px;
+}
+
+.product-card-premium .card-body .product-category {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.product-card-premium .card-body .product-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 6px 0 10px;
+}
+
+.product-card-premium .card-body .price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.product-card-premium .card-body .price-wrapper .original {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.product-card-premium .card-body .price-wrapper .discount,
+.product-card-premium .card-body .price-wrapper .normal {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.product-card-premium .card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.product-card-premium .card-actions .btn-buy {
+    flex: 1;
+    padding: 11px 16px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.product-card-premium .card-actions .btn-buy:hover {
+    opacity: 0.85;
+    color: #fff;
+    text-decoration: none;
+}
+
+.product-card-premium .card-actions .btn-detail {
+    padding: 11px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card-premium .card-actions .btn-detail:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+}
 
 /* ============================================
-   FLASH SALE SECTION - BESAR & MENONJOL
+   FLASH SALE SECTION - MINIMAL
 ============================================ */
 .flash-sale-section {
-    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 30%, #2d1b69 60%, #ee5a24 100%);
-    padding: 100px 0;
-    margin: 50px 0;
-    border-radius: 40px;
-    position: relative;
-    overflow: hidden;
-    min-height: 500px;
-}
-
-.flash-sale-section::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    right: -15%;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(255, 107, 107, 0.2) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: heroGlow 6s ease-in-out infinite alternate;
-}
-
-.flash-sale-section::after {
-    content: '';
-    position: absolute;
-    bottom: -30%;
-    left: -10%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: heroGlow 8s ease-in-out infinite alternate-reverse;
+    background: var(--ink);
+    padding: 72px 0;
+    margin: 56px 0;
+    border-radius: 8px;
 }
 
 .flash-sale-header {
     text-align: center;
-    margin-bottom: 50px;
-    position: relative;
-    z-index: 2;
+    margin-bottom: 40px;
 }
 
-.flash-sale-header .flash-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-    color: #fff;
-    padding: 18px 60px;
-    border-radius: 60px;
-    font-size: 2rem;
-    font-weight: 900;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    animation: pulseFlash 1.5s ease-in-out infinite;
-    box-shadow: 0 10px 50px rgba(238, 90, 36, 0.5);
+.flash-sale-header .section-eyebrow {
+    color: rgba(255,255,255,0.55);
+    justify-content: center;
 }
 
-.flash-sale-header .flash-badge i {
-    margin-right: 15px;
+.flash-sale-header .section-eyebrow::before {
+    background: #fff;
 }
 
 .flash-sale-header h2 {
     color: #fff;
-    font-size: 4rem;
-    font-weight: 900;
-    margin-top: 25px;
-    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-top: 6px;
 }
 
 .flash-sale-header h2 span {
-    background: linear-gradient(135deg, #ffd700, #f5a623);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--accent);
 }
 
 .flash-sale-header p {
-    color: rgba(255,255,255,0.7);
-    font-size: 1.4rem;
-    margin-top: 10px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.98rem;
+    margin-top: 6px;
 }
 
-/* Flash Sale Timer - LEBIH BESAR */
 .flash-timer {
     display: flex;
     justify-content: center;
-    gap: 35px;
-    margin: 40px 0 60px;
-    position: relative;
-    z-index: 2;
+    gap: 16px;
+    margin: 32px 0 44px;
 }
 
 .flash-timer .time-box {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255,255,255,0.1);
-    padding: 25px 45px;
-    border-radius: 25px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 16px 28px;
+    border-radius: 6px;
     text-align: center;
-    min-width: 130px;
-    transition: all 0.3s ease;
-}
-
-.flash-timer .time-box:hover {
-    background: rgba(255,255,255,0.15);
-    transform: translateY(-8px);
-    border-color: rgba(245, 166, 35, 0.4);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    min-width: 90px;
 }
 
 .flash-timer .time-box .number {
-    font-size: 4.5rem;
-    font-weight: 900;
+    font-size: 2rem;
+    font-weight: 700;
     color: #fff;
     display: block;
     line-height: 1;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .flash-timer .time-box .label {
-    font-size: 1rem;
-    color: rgba(255,255,255,0.5);
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.4);
     text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-top: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
 }
 
-.flash-timer .time-box .number.days { color: #ffd700; }
-.flash-timer .time-box .number.hours { color: #f5a623; }
-.flash-timer .time-box .number.minutes { color: #2ecc71; }
-.flash-timer .time-box .number.seconds { 
-    color: #ff6b6b;
-    animation: pulseNumber 1s ease-in-out infinite;
-}
-
-@keyframes pulseNumber {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-}
-
-/* Flash Sale Products Grid - LEBIH BESAR */
 .flash-product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 35px;
-    position: relative;
-    z-index: 2;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
 }
 
 .flash-product-card {
-    background: rgba(255,255,255,0.06);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 25px;
-    padding: 30px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 22px;
     text-align: center;
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.flash-product-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 107, 107, 0.05) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: border-color 0.2s ease;
 }
 
 .flash-product-card:hover {
-    transform: translateY(-12px);
-    border-color: rgba(245, 166, 35, 0.3);
-    background: rgba(255,255,255,0.1);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
-}
-
-.flash-product-card:hover::before {
-    opacity: 1;
+    border-color: rgba(255,255,255,0.3);
 }
 
 .flash-product-card .flash-card-image {
-    height: 220px;
+    height: 180px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
     position: relative;
 }
 
@@ -202,11 +423,6 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    transition: transform 0.4s ease;
-}
-
-.flash-product-card:hover .flash-card-image img {
-    transform: scale(1.08);
 }
 
 .flash-product-card .flash-card-image .stock-badge {
@@ -214,24 +430,19 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(46, 204, 113, 0.95);
-    color: #fff;
-    padding: 6px 25px;
-    border-radius: 50px;
-    font-size: 0.75rem;
-    font-weight: 700;
+    background: rgba(255,255,255,0.9);
+    color: var(--ink);
+    padding: 4px 16px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-weight: 600;
     white-space: nowrap;
-    letter-spacing: 0.5px;
-}
-
-.flash-product-card .flash-card-image .stock-badge i {
-    margin-right: 5px;
 }
 
 .flash-product-card .flash-card-name {
     color: #fff;
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-weight: 600;
+    font-size: 1rem;
     margin-bottom: 10px;
 }
 
@@ -239,26 +450,25 @@
     display: flex;
     justify-content: center;
     align-items: baseline;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
 .flash-product-card .flash-card-prices .original {
     color: rgba(255,255,255,0.3);
     text-decoration: line-through;
-    font-size: 1rem;
+    font-size: 0.85rem;
 }
 
 .flash-product-card .flash-card-prices .discount {
-    color: #2ecc71;
-    font-size: 2rem;
-    font-weight: 900;
-    text-shadow: 0 2px 20px rgba(46, 204, 113, 0.3);
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
 }
 
 .flash-product-card .flash-actions {
     display: flex;
-    gap: 12px;
+    gap: 8px;
 }
 
 .flash-product-card .btn-flash-buy {
@@ -266,24 +476,22 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 16px 25px;
-    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-    color: #fff;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #fff;
+    color: var(--ink);
     border: none;
-    border-radius: 60px;
-    font-weight: 700;
-    font-size: 1rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.82rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: opacity 0.2s ease;
     text-decoration: none;
-    box-shadow: 0 6px 30px rgba(238, 90, 36, 0.3);
 }
 
 .flash-product-card .btn-flash-buy:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(238, 90, 36, 0.5);
-    color: #fff;
+    opacity: 0.85;
+    color: var(--ink);
     text-decoration: none;
 }
 
@@ -291,1036 +499,147 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 20px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 60px;
+    padding: 12px 16px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
     color: rgba(255,255,255,0.6);
-    transition: all 0.3s ease;
+    transition: border-color 0.2s ease;
     text-decoration: none;
-    width: 60px;
+    width: 48px;
 }
 
 .flash-product-card .btn-flash-detail:hover {
-    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.4);
     color: #fff;
     text-decoration: none;
-    transform: translateX(3px);
 }
 
-/* Flash Sale Empty */
 .flash-empty {
     text-align: center;
-    padding: 80px 0;
+    padding: 60px 0;
     color: rgba(255,255,255,0.5);
-    position: relative;
-    z-index: 2;
 }
 
 .flash-empty i {
-    font-size: 5rem;
-    margin-bottom: 20px;
-    opacity: 0.3;
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+    opacity: 0.4;
 }
 
 .flash-empty h4 {
-    color: rgba(255,255,255,0.6);
-    font-size: 1.8rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
-.flash-empty p {
-    font-size: 1.1rem;
+/* ----- FEATURES BANNER ----- */
+.features-banner {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 48px 32px;
+    margin: 56px 0 0;
 }
 
-/* ----- RESPONSIVE FLASH SALE ----- */
+.features-banner .feature-item {
+    text-align: center;
+}
+
+.features-banner .feature-item .icon-wrapper {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.features-banner .feature-item .icon-wrapper i {
+    font-size: 1.3rem;
+    color: var(--accent);
+}
+
+.features-banner .feature-item h5 {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.features-banner .feature-item p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+/* ----- RESPONSIVE ----- */
 @media (max-width: 992px) {
-    .flash-sale-section {
-        padding: 60px 0;
-        border-radius: 25px;
-    }
-    .flash-sale-header .flash-badge {
-        font-size: 1.4rem;
-        padding: 14px 35px;
-    }
-    .flash-sale-header h2 {
-        font-size: 2.8rem;
-    }
-    .flash-timer {
-        gap: 20px;
-    }
-    .flash-timer .time-box {
-        padding: 18px 25px;
-        min-width: 90px;
-    }
-    .flash-timer .time-box .number {
-        font-size: 3rem;
-    }
-    .flash-product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 25px;
-    }
+    .premium-hero { padding: 64px 0; }
+    .hero-title { font-size: 2.3rem; }
+    .hero-image-wrapper img { max-width: 380px; margin-top: 32px; }
+    .hero-stats { gap: 28px; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .flash-product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .flash-sale-header h2 { font-size: 1.8rem; }
+    .flash-timer .time-box { padding: 12px 18px; min-width: 66px; }
+    .flash-timer .time-box .number { font-size: 1.5rem; }
+    .features-banner { padding: 36px 20px; }
+    .features-banner .feature-item { margin-bottom: 24px; }
+    .section-title-premium h2 { font-size: 1.8rem; }
 }
 
 @media (max-width: 576px) {
-    .flash-sale-section {
-        border-radius: 16px;
-        padding: 40px 15px;
-        margin: 20px 0;
-    }
-    .flash-sale-header .flash-badge {
-        font-size: 1rem;
-        padding: 10px 20px;
-        letter-spacing: 2px;
-    }
-    .flash-sale-header h2 {
-        font-size: 1.8rem;
-        margin-top: 15px;
-    }
-    .flash-sale-header p {
-        font-size: 0.9rem;
-    }
-    .flash-timer {
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-    .flash-timer .time-box {
-        padding: 12px 18px;
-        min-width: 60px;
-        border-radius: 15px;
-    }
-    .flash-timer .time-box .number {
-        font-size: 1.8rem;
-    }
-    .flash-timer .time-box .label {
-        font-size: 0.5rem;
-        letter-spacing: 1px;
-    }
-    .flash-product-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .flash-product-card {
-        padding: 18px;
-        border-radius: 18px;
-    }
-    .flash-product-card .flash-card-image {
-        height: 130px;
-    }
-    .flash-product-card .flash-card-prices .discount {
-        font-size: 1.3rem;
-    }
-    .flash-product-card .flash-card-name {
-        font-size: 0.9rem;
-    }
-    .flash-product-card .btn-flash-buy {
-        font-size: 0.7rem;
-        padding: 12px 15px;
-    }
-    .flash-product-card .btn-flash-detail {
-        width: 45px;
-        padding: 12px 15px;
-    }
-    .flash-empty i {
-        font-size: 3rem;
-    }
-    .flash-empty h4 {
-        font-size: 1.2rem;
-    }
+    .premium-hero { padding: 48px 0; }
+    .hero-title { font-size: 1.8rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .hero-buttons { flex-direction: column; width: 100%; }
+    .hero-buttons .btn-hero-primary,
+    .hero-buttons .btn-hero-secondary { width: 100%; justify-content: center; }
+    .hero-image-wrapper img { max-width: 260px; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .hero-stats .stat-number { font-size: 1.3rem; }
+    .section-title-premium h2 { font-size: 1.5rem; }
+    .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .product-card-premium .card-body { padding: 14px; }
+    .product-card-premium .card-body .price-wrapper .discount,
+    .product-card-premium .card-body .price-wrapper .normal { font-size: 1rem; }
+    .product-card-premium .card-actions .btn-buy { font-size: 0.72rem; padding: 9px 10px; }
+    .flash-sale-section { border-radius: 6px; padding: 40px 15px; margin: 32px 0; }
+    .flash-sale-header h2 { font-size: 1.5rem; }
+    .flash-sale-header p { font-size: 0.85rem; }
+    .flash-timer { gap: 8px; flex-wrap: wrap; }
+    .flash-timer .time-box { padding: 10px 14px; min-width: 52px; border-radius: 5px; }
+    .flash-timer .time-box .number { font-size: 1.3rem; }
+    .flash-timer .time-box .label { font-size: 0.5rem; }
+    .flash-product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .flash-product-card { padding: 14px; }
+    .flash-product-card .flash-card-image { height: 110px; }
+    .flash-product-card .flash-card-prices .discount { font-size: 1.05rem; }
+    .flash-product-card .flash-card-name { font-size: 0.85rem; }
+    .flash-product-card .btn-flash-buy { font-size: 0.68rem; padding: 10px 12px; }
+    .flash-product-card .btn-flash-detail { width: 40px; padding: 10px; }
+    .features-banner { padding: 28px 14px; }
+    .features-banner .feature-item .icon-wrapper { width: 44px; height: 44px; }
+    .features-banner .feature-item .icon-wrapper i { font-size: 1.1rem; }
 }
-
-</style>
-<style>
-    /* ============================================
-       PREMIUM COLORFUL STYLES
-    ============================================ */
-
-    /* ----- HERO SECTION ----- */
-    .premium-hero {
-        position: relative;
-        min-height: 90vh;
-        background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 30%, #2d1b69 60%, #0f3460 100%);
-        display: flex;
-        align-items: center;
-        overflow: hidden;
-        padding: 80px 0;
-    }
-
-    .premium-hero::before {
-        content: '';
-        position: absolute;
-        top: -30%;
-        right: -10%;
-        width: 700px;
-        height: 700px;
-        background: radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%);
-        border-radius: 50%;
-        animation: heroGlow 8s ease-in-out infinite alternate;
-    }
-
-    .premium-hero::after {
-        content: '';
-        position: absolute;
-        bottom: -20%;
-        left: -10%;
-        width: 500px;
-        height: 500px;
-        background: radial-gradient(circle, rgba(46, 204, 113, 0.08) 0%, transparent 70%);
-        border-radius: 50%;
-        animation: heroGlow 10s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes heroGlow {
-        0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(50px, 50px) scale(1.2); }
-    }
-
-    .hero-content {
-        position: relative;
-        z-index: 2;
-    }
-
-    .hero-badge {
-        display: inline-block;
-        background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.05));
-        color: #2ecc71;
-        padding: 8px 24px;
-        border-radius: 50px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        border: 1px solid rgba(46, 204, 113, 0.3);
-        margin-bottom: 20px;
-        animation: fadeInUp 0.8s ease;
-        backdrop-filter: blur(10px);
-    }
-
-    .hero-badge i {
-        margin-right: 8px;
-        animation: pulseIcon 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseIcon {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.2); }
-    }
-
-    .hero-title {
-        font-size: 4rem;
-        font-weight: 800;
-        color: #ffffff;
-        line-height: 1.1;
-        margin-bottom: 20px;
-        animation: fadeInUp 1s ease;
-    }
-
-    .hero-title .highlight {
-        background: linear-gradient(135deg, #f5a623, #ff6b6b, #f5a623);
-        background-size: 200% 200%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: gradientMove 3s ease-in-out infinite;
-    }
-
-    @keyframes gradientMove {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    .hero-subtitle {
-        font-size: 1.2rem;
-        color: rgba(255,255,255,0.7);
-        line-height: 1.8;
-        max-width: 500px;
-        margin-bottom: 30px;
-        animation: fadeInUp 1.2s ease;
-    }
-
-    .hero-buttons {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        animation: fadeInUp 1.4s ease;
-    }
-
-    .btn-hero-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding: 16px 40px;
-        background: linear-gradient(135deg, #f5a623, #ff6b6b);
-        color: #ffffff;
-        border: none;
-        border-radius: 50px;
-        font-size: 1rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        box-shadow: 0 8px 30px rgba(245, 166, 35, 0.3);
-    }
-
-    .btn-hero-primary:hover {
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 12px 40px rgba(245, 166, 35, 0.5);
-        color: #ffffff;
-        text-decoration: none;
-    }
-
-    .btn-hero-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding: 16px 40px;
-        background: rgba(255,255,255,0.08);
-        color: #ffffff;
-        border: 2px solid rgba(255,255,255,0.2);
-        border-radius: 50px;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        backdrop-filter: blur(10px);
-    }
-
-    .btn-hero-secondary:hover {
-        background: rgba(255,255,255,0.15);
-        border-color: #f5a623;
-        color: #ffffff;
-        text-decoration: none;
-        transform: translateY(-3px);
-    }
-
-    .hero-image-wrapper {
-        position: relative;
-        z-index: 2;
-        animation: floatImage 6s ease-in-out infinite;
-    }
-
-    @keyframes floatImage {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-    }
-
-    .hero-image-wrapper img {
-        width: 100%;
-        max-width: 600px;
-        filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5));
-    }
-
-    .floating-element {
-        position: absolute;
-        border-radius: 50%;
-        animation: floatElement 8s ease-in-out infinite;
-    }
-
-    .floating-element.e1 {
-        width: 100px;
-        height: 100px;
-        background: rgba(245, 166, 35, 0.1);
-        top: 20%;
-        right: 5%;
-        border: 1px solid rgba(245, 166, 35, 0.1);
-    }
-
-    .floating-element.e2 {
-        width: 60px;
-        height: 60px;
-        background: rgba(46, 204, 113, 0.08);
-        bottom: 30%;
-        left: 5%;
-        border: 1px solid rgba(46, 204, 113, 0.1);
-        animation-delay: 2s;
-    }
-
-    @keyframes floatElement {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        25% { transform: translate(20px, -30px) scale(1.1); }
-        50% { transform: translate(-10px, -50px) scale(0.9); }
-        75% { transform: translate(30px, -20px) scale(1.05); }
-    }
-
-    .hero-stats {
-        display: flex;
-        gap: 50px;
-        margin-top: 40px;
-        padding-top: 30px;
-        border-top: 1px solid rgba(255,255,255,0.08);
-        animation: fadeInUp 1.6s ease;
-    }
-
-    .hero-stats .stat-item {
-        text-align: center;
-    }
-
-    .hero-stats .stat-number {
-        font-size: 2.2rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #f5a623, #ff6b6b);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        display: block;
-    }
-
-    .hero-stats .stat-label {
-        font-size: 0.8rem;
-        color: rgba(255,255,255,0.4);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ----- SECTION TITLE ----- */
-    .section-title-premium {
-        text-align: center;
-        margin-bottom: 50px;
-    }
-
-    .section-title-premium .subtitle {
-        display: inline-block;
-        background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(255, 107, 107, 0.1));
-        color: #f5a623;
-        padding: 6px 24px;
-        border-radius: 50px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 10px;
-        border: 1px solid rgba(245, 166, 35, 0.2);
-    }
-
-    .section-title-premium h2 {
-        font-size: 2.8rem;
-        font-weight: 800;
-        color: #1a1a2e;
-        margin-bottom: 10px;
-    }
-
-    .section-title-premium h2 .highlight {
-        background: linear-gradient(135deg, #f5a623, #ff6b6b);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .section-title-premium p {
-        color: #6c757d;
-        max-width: 500px;
-        margin: 0 auto;
-        font-size: 1rem;
-    }
-
-    /* ----- PRODUCT CARDS ----- */
-    .product-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-        gap: 30px;
-    }
-
-    .product-card-premium {
-        background: #ffffff;
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        position: relative;
-        border: 1px solid rgba(0,0,0,0.04);
-    }
-
-    .product-card-premium:hover {
-        transform: translateY(-12px);
-        box-shadow: 0 25px 60px rgba(0,0,0,0.15);
-        border-color: rgba(245, 166, 35, 0.3);
-    }
-
-    .product-card-premium .card-image {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-        padding: 30px;
-        height: 250px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .product-card-premium .card-image img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        transition: transform 0.6s ease;
-    }
-
-    .product-card-premium:hover .card-image img {
-        transform: scale(1.08);
-    }
-
-    .product-card-premium .flash-tag {
-        position: absolute;
-        top: 15px;
-        left: 15px;
-        background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-        color: #fff;
-        padding: 6px 18px;
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        animation: pulseFlash 2s ease-in-out infinite;
-        box-shadow: 0 4px 15px rgba(238, 90, 36, 0.4);
-    }
-
-    @keyframes pulseFlash {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.05); }
-    }
-
-    .product-card-premium .discount-tag {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background: linear-gradient(135deg, #ffd700, #f5a623);
-        color: #1a1a2e;
-        padding: 6px 18px;
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 800;
-        box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
-    }
-
-    .product-card-premium .card-body {
-        padding: 25px;
-        background: #ffffff;
-    }
-
-    .product-card-premium .card-body .product-category {
-        font-size: 0.7rem;
-        color: #f5a623;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 600;
-        background: rgba(245, 166, 35, 0.08);
-        padding: 2px 14px;
-        border-radius: 50px;
-        display: inline-block;
-    }
-
-    .product-card-premium .card-body .product-name {
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: #1a1a2e;
-        margin: 8px 0 5px;
-    }
-
-    .product-card-premium .card-body .price-wrapper {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-        margin: 12px 0;
-    }
-
-    .product-card-premium .card-body .price-wrapper .original {
-        font-size: 0.85rem;
-        color: #adb5bd;
-        text-decoration: line-through;
-    }
-
-    .product-card-premium .card-body .price-wrapper .discount {
-        font-size: 1.5rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #2ecc71, #27ae60);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .product-card-premium .card-body .price-wrapper .normal {
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: #1a1a2e;
-    }
-
-    .product-card-premium .card-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 15px;
-    }
-
-    .product-card-premium .card-actions .btn-buy {
-        flex: 1;
-        padding: 12px 20px;
-        background: linear-gradient(135deg, #1a1a2e, #2d1b69);
-        color: #fff;
-        border: none;
-        border-radius: 14px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-align: center;
-        text-decoration: none;
-    }
-
-    .product-card-premium .card-actions .btn-buy:hover {
-        background: linear-gradient(135deg, #f5a623, #ff6b6b);
-        transform: translateY(-2px);
-        color: #fff;
-        text-decoration: none;
-        box-shadow: 0 8px 25px rgba(245, 166, 35, 0.3);
-    }
-
-    .product-card-premium .card-actions .btn-detail {
-        padding: 12px 18px;
-        background: #f0f2f5;
-        color: #495057;
-        border: none;
-        border-radius: 14px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .product-card-premium .card-actions .btn-detail:hover {
-        background: linear-gradient(135deg, #f5a623, #ff6b6b);
-        color: #ffffff;
-        text-decoration: none;
-        transform: translateX(3px);
-    }
-
-    /* ============================================
-       FLASH SALE SECTION
-    ============================================ */
-    .flash-sale-section {
-        background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 30%, #2d1b69 60%, #ee5a24 100%);
-        padding: 80px 0;
-        margin: 40px 0;
-        border-radius: 30px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .flash-sale-section::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -20%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(255, 107, 107, 0.15) 0%, transparent 70%);
-        border-radius: 50%;
-        animation: heroGlow 6s ease-in-out infinite alternate;
-    }
-
-    .flash-sale-section::after {
-        content: '';
-        position: absolute;
-        bottom: -30%;
-        left: -10%;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(245, 166, 35, 0.1) 0%, transparent 70%);
-        border-radius: 50%;
-        animation: heroGlow 8s ease-in-out infinite alternate-reverse;
-    }
-
-    .flash-sale-header {
-        text-align: center;
-        margin-bottom: 40px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .flash-sale-header .flash-badge {
-        display: inline-block;
-        background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-        color: #fff;
-        padding: 12px 40px;
-        border-radius: 50px;
-        font-size: 1.4rem;
-        font-weight: 800;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        animation: pulseFlash 1.5s ease-in-out infinite;
-        box-shadow: 0 8px 30px rgba(238, 90, 36, 0.4);
-    }
-
-    .flash-sale-header .flash-badge i {
-        margin-right: 12px;
-    }
-
-    .flash-sale-header h2 {
-        color: #fff;
-        font-size: 3rem;
-        font-weight: 800;
-        margin-top: 20px;
-    }
-
-    .flash-sale-header h2 span {
-        background: linear-gradient(135deg, #ffd700, #f5a623);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .flash-sale-header p {
-        color: rgba(255,255,255,0.6);
-        font-size: 1.2rem;
-    }
-
-    .flash-timer {
-        display: flex;
-        justify-content: center;
-        gap: 25px;
-        margin: 30px 0 50px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .flash-timer .time-box {
-        background: rgba(255,255,255,0.08);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255,255,255,0.1);
-        padding: 20px 35px;
-        border-radius: 20px;
-        text-align: center;
-        min-width: 100px;
-        transition: all 0.3s ease;
-    }
-
-    .flash-timer .time-box:hover {
-        background: rgba(255,255,255,0.15);
-        transform: translateY(-5px);
-        border-color: rgba(245, 166, 35, 0.3);
-    }
-
-    .flash-timer .time-box .number {
-        font-size: 3.5rem;
-        font-weight: 800;
-        color: #fff;
-        display: block;
-        line-height: 1;
-    }
-
-    .flash-timer .time-box .label {
-        font-size: 0.8rem;
-        color: rgba(255,255,255,0.4);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-top: 8px;
-    }
-
-    .flash-timer .time-box .number.days { color: #ffd700; }
-    .flash-timer .time-box .number.hours { color: #f5a623; }
-    .flash-timer .time-box .number.minutes { color: #2ecc71; }
-    .flash-timer .time-box .number.seconds { color: #ff6b6b; }
-
-    .flash-product-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 30px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .flash-product-card {
-        background: rgba(255,255,255,0.06);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 20px;
-        padding: 25px;
-        text-align: center;
-        transition: all 0.4s ease;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .flash-product-card:hover {
-        transform: translateY(-10px);
-        border-color: rgba(245, 166, 35, 0.3);
-        background: rgba(255,255,255,0.1);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-    }
-
-    .flash-product-card .flash-card-image {
-        height: 200px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 15px;
-        position: relative;
-    }
-
-    .flash-product-card .flash-card-image img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        transition: transform 0.4s ease;
-    }
-
-    .flash-product-card:hover .flash-card-image img {
-        transform: scale(1.08);
-    }
-
-    .flash-product-card .flash-card-image .stock-badge {
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        background: rgba(46, 204, 113, 0.9);
-        color: #fff;
-        padding: 4px 20px;
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-
-    .flash-product-card .flash-card-name {
-        color: #fff;
-        font-weight: 700;
-        font-size: 1.1rem;
-        margin-bottom: 10px;
-    }
-
-    .flash-product-card .flash-card-prices {
-        display: flex;
-        justify-content: center;
-        align-items: baseline;
-        gap: 15px;
-        margin-bottom: 18px;
-    }
-
-    .flash-product-card .flash-card-prices .original {
-        color: rgba(255,255,255,0.3);
-        text-decoration: line-through;
-        font-size: 0.9rem;
-    }
-
-    .flash-product-card .flash-card-prices .discount {
-        color: #2ecc71;
-        font-size: 1.8rem;
-        font-weight: 800;
-    }
-
-    .flash-product-card .flash-actions {
-        display: flex;
-        gap: 10px;
-    }
-
-    .flash-product-card .btn-flash-buy {
-        flex: 1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px 20px;
-        background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-        color: #fff;
-        border: none;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 0.9rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-    }
-
-    .flash-product-card .btn-flash-buy:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(238, 90, 36, 0.4);
-        color: #fff;
-        text-decoration: none;
-    }
-
-    .flash-product-card .btn-flash-detail {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 18px;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 50px;
-        color: rgba(255,255,255,0.6);
-        transition: all 0.3s ease;
-        text-decoration: none;
-        width: 55px;
-    }
-
-    .flash-product-card .btn-flash-detail:hover {
-        background: rgba(255,255,255,0.15);
-        color: #fff;
-        text-decoration: none;
-        transform: translateX(3px);
-    }
-
-    .flash-empty {
-        text-align: center;
-        padding: 60px 0;
-        color: rgba(255,255,255,0.5);
-        position: relative;
-        z-index: 2;
-    }
-
-    .flash-empty i {
-        font-size: 4rem;
-        margin-bottom: 20px;
-        opacity: 0.3;
-    }
-
-    .flash-empty h4 {
-        color: rgba(255,255,255,0.6);
-        font-size: 1.5rem;
-    }
-
-    /* ----- FEATURES BANNER ----- */
-    .features-banner {
-        background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #0f3460 100%);
-        border-radius: 30px;
-        padding: 60px 40px;
-        margin: 60px 0;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .features-banner::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -20%;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, transparent 70%);
-        border-radius: 50%;
-        animation: heroGlow 6s ease-in-out infinite alternate;
-    }
-
-    .features-banner .feature-item {
-        text-align: center;
-        color: #fff;
-        position: relative;
-        z-index: 2;
-    }
-
-    .features-banner .feature-item .icon-wrapper {
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 15px;
-        background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(255, 107, 107, 0.1));
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(245, 166, 35, 0.15);
-        transition: all 0.3s ease;
-    }
-
-    .features-banner .feature-item:hover .icon-wrapper {
-        background: linear-gradient(135deg, rgba(245, 166, 35, 0.3), rgba(255, 107, 107, 0.2));
-        transform: scale(1.1);
-        border-color: rgba(245, 166, 35, 0.3);
-    }
-
-    .features-banner .feature-item .icon-wrapper i {
-        font-size: 1.8rem;
-        color: #f5a623;
-    }
-
-    .features-banner .feature-item h5 {
-        font-weight: 700;
-        margin-bottom: 5px;
-        font-size: 1rem;
-    }
-
-    .features-banner .feature-item p {
-        color: rgba(255,255,255,0.5);
-        font-size: 0.85rem;
-        margin: 0;
-    }
-
-    /* ----- RESPONSIVE ----- */
-    @media (max-width: 992px) {
-        .hero-title { font-size: 2.8rem; }
-        .hero-image-wrapper img { max-width: 400px; }
-        .hero-stats { gap: 30px; }
-        .product-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-        .flash-product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-        .flash-sale-header h2 { font-size: 2.2rem; }
-        .flash-timer .time-box { padding: 15px 20px; min-width: 70px; }
-        .flash-timer .time-box .number { font-size: 2.5rem; }
-        .features-banner { padding: 40px 20px; }
-        .features-banner .feature-item { margin-bottom: 30px; }
-        .section-title-premium h2 { font-size: 2.2rem; }
-    }
-
-    @media (max-width: 576px) {
-        .hero-title { font-size: 2rem; }
-        .hero-subtitle { font-size: 1rem; }
-        .hero-buttons { flex-direction: column; width: 100%; }
-        .hero-buttons .btn-hero-primary,
-        .hero-buttons .btn-hero-secondary { width: 100%; justify-content: center; }
-        .hero-image-wrapper img { max-width: 280px; }
-        .hero-stats { flex-wrap: wrap; justify-content: center; gap: 20px; }
-        .hero-stats .stat-number { font-size: 1.5rem; }
-        .section-title-premium h2 { font-size: 1.6rem; }
-        .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-        .product-card-premium .card-body { padding: 15px; }
-        .product-card-premium .card-body .price-wrapper .discount,
-        .product-card-premium .card-body .price-wrapper .normal { font-size: 1.1rem; }
-        .product-card-premium .card-actions .btn-buy { font-size: 0.7rem; padding: 10px 12px; }
-        .product-card-premium .card-actions .btn-detail { padding: 10px 12px; }
-        .flash-sale-section { border-radius: 16px; padding: 30px 15px; margin: 20px 0; }
-        .flash-sale-header .flash-badge { font-size: 1rem; padding: 8px 20px; }
-        .flash-sale-header h2 { font-size: 1.6rem; }
-        .flash-sale-header p { font-size: 0.9rem; }
-        .flash-timer { gap: 10px; flex-wrap: wrap; }
-        .flash-timer .time-box { padding: 10px 15px; min-width: 55px; border-radius: 12px; }
-        .flash-timer .time-box .number { font-size: 1.5rem; }
-        .flash-timer .time-box .label { font-size: 0.5rem; }
-        .flash-product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-        .flash-product-card { padding: 15px; border-radius: 14px; }
-        .flash-product-card .flash-card-image { height: 120px; }
-        .flash-product-card .flash-card-prices .discount { font-size: 1.2rem; }
-        .flash-product-card .flash-card-name { font-size: 0.85rem; }
-        .flash-product-card .btn-flash-buy { font-size: 0.7rem; padding: 10px 12px; }
-        .flash-product-card .btn-flash-detail { width: 40px; padding: 10px; }
-        .features-banner { padding: 30px 15px; border-radius: 16px; }
-        .features-banner .feature-item .icon-wrapper { width: 50px; height: 50px; }
-        .features-banner .feature-item .icon-wrapper i { font-size: 1.3rem; }
-        .features-banner .feature-item h5 { font-size: 0.85rem; }
-        .features-banner .feature-item p { font-size: 0.75rem; }
-    }
 </style>
 
 <!-- ============================================
      SECTION 1: HERO
 ============================================ -->
 <section class="premium-hero">
-    <div class="floating-element e1"></div>
-    <div class="floating-element e2"></div>
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
                 <div class="hero-content">
-                    <div class="hero-badge">
-                        <i class="fas fa-bolt"></i> New Arrivals 2026
-                    </div>
+                    <div class="section-eyebrow">New Arrivals 2026</div>
                     <h1 class="hero-title">
-                        Nike New <br><span class="highlight">Collection!</span>
+                        Nike New <span class="highlight">Collection</span>
                     </h1>
                     <p class="hero-subtitle">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                         sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     </p>
                     <div class="hero-buttons">
@@ -1328,7 +647,7 @@
                             <i class="fas fa-shopping-bag"></i> Belanja Sekarang
                         </a>
                         <a href="#products" class="btn-hero-secondary">
-                            <i class="fas fa-play-circle"></i> Lihat Produk
+                            Lihat Produk
                         </a>
                     </div>
                     <div class="hero-stats">
@@ -1341,7 +660,7 @@
                             <span class="stat-label">Produk</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">4.9⭐</span>
+                            <span class="stat-number">4.9</span>
                             <span class="stat-label">Rating</span>
                         </div>
                     </div>
@@ -1357,33 +676,31 @@
 </section>
 
 <!-- ============================================
-     SECTION 2: FLASH SALE (DITENGAH)
+     SECTION 2: FLASH SALE
 ============================================ -->
 <section class="flash-sale-section">
     <div class="container">
         <div class="flash-sale-header">
-            <div class="flash-badge">
-                <i class="fas fa-bolt"></i> FLASH SALE
-            </div>
-            <h2>Penawaran <span>Terbatas!</span></h2>
-            <p>Jangan lewatkan diskon besar-besaran hanya hari ini!</p>
+            <div class="section-eyebrow">Flash Sale</div>
+            <h2>Penawaran <span>Terbatas</span></h2>
+            <p>Jangan lewatkan diskon besar-besaran hanya hari ini</p>
         </div>
 
         <div class="flash-timer" id="flashCountdown">
             <div class="time-box">
-                <span class="number days" id="flashDays">00</span>
+                <span class="number" id="flashDays">00</span>
                 <span class="label">Hari</span>
             </div>
             <div class="time-box">
-                <span class="number hours" id="flashHours">00</span>
+                <span class="number" id="flashHours">00</span>
                 <span class="label">Jam</span>
             </div>
             <div class="time-box">
-                <span class="number minutes" id="flashMinutes">00</span>
+                <span class="number" id="flashMinutes">00</span>
                 <span class="label">Menit</span>
             </div>
             <div class="time-box">
-                <span class="number seconds" id="flashSeconds">00</span>
+                <span class="number" id="flashSeconds">00</span>
                 <span class="label">Detik</span>
             </div>
         </div>
@@ -1415,7 +732,7 @@
                         <div class="flash-actions">
                             <a class="btn-flash-buy" href="javascript:void(0);"
                                onclick="confirmPurchase('{{ $flash->product->id }}', '{{ Auth::user()->id }}')">
-                                <i class="fas fa-bolt"></i> Beli
+                                Beli
                             </a>
                             <a class="btn-flash-detail" href="{{ route('user.detail.product', $flash->product->id) }}">
                                 <i class="fas fa-arrow-right"></i>
@@ -1428,7 +745,7 @@
             <div class="flash-empty">
                 <i class="fas fa-clock"></i>
                 <h4>Belum Ada Flash Sale Saat Ini</h4>
-                <p style="color: rgba(255,255,255,0.3);">Pantau terus untuk penawaran menarik!</p>
+                <p style="color: rgba(255,255,255,0.35);">Pantau terus untuk penawaran menarik</p>
             </div>
         @endif
     </div>
@@ -1437,10 +754,10 @@
 <!-- ============================================
      SECTION 3: PRODUCTS
 ============================================ -->
-<section id="products" style="padding: 80px 0; background: #f8f9fa;">
+<section id="products" style="padding: 72px 0;">
     <div class="container">
         <div class="section-title-premium">
-            <span class="subtitle"><i class="fas fa-fire"></i> Best Seller</span>
+            <div class="section-eyebrow" style="justify-content:center;">Best Seller</div>
             <h2>Produk <span class="highlight">Terbaru</span></h2>
             <p>Dapatkan produk terbaru dari kami dengan harga terbaik</p>
         </div>
@@ -1458,7 +775,7 @@
                 <div class="product-card-premium">
                     <div class="card-image">
                         @if($flashSale)
-                            <span class="flash-tag"><i class="fas fa-bolt"></i> FLASH</span>
+                            <span class="flash-tag">Flash</span>
                             <span class="discount-tag">-{{ $flashSale->discount_percentage }}%</span>
                         @endif
                         <img src="{{ asset('images/' . $item->image) }}" alt="{{ $item->name }}">
@@ -1479,7 +796,7 @@
                         <div class="card-actions">
                             <a class="btn-buy" href="javascript:void(0);"
                                onclick="confirmPurchase('{{ $item->id }}', '{{ Auth::user()->id }}')">
-                                <i class="fas fa-shopping-bag"></i> Beli
+                                Beli
                             </a>
                             <a class="btn-detail" href="{{ route('user.detail.product', $item->id) }}">
                                 <i class="fas fa-arrow-right"></i>
@@ -1489,8 +806,8 @@
                 </div>
             @empty
                 <div class="col-12 text-center" style="padding: 60px 0;">
-                    <i class="fas fa-box-open" style="font-size: 3rem; color: #dee2e6;"></i>
-                    <h4 style="color: #6c757d; margin-top: 15px;">Belum Ada Produk</h4>
+                    <i class="fas fa-box-open" style="font-size: 2.4rem; color: var(--line);"></i>
+                    <h4 style="color: var(--muted); margin-top: 15px; font-weight: 600;">Belum Ada Produk</h4>
                 </div>
             @endforelse
         </div>
@@ -1500,7 +817,7 @@
 <!-- ============================================
      SECTION 4: FEATURES BANNER
 ============================================ -->
-<section style="padding-bottom: 80px; background: #f8f9fa;">
+<section style="padding-bottom: 72px;">
     <div class="container">
         <div class="features-banner">
             <div class="row">
@@ -1556,14 +873,10 @@
             text: "Anda akan membeli produk ini!",
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#f5a623',
-            cancelButtonColor: '#e74c3c',
+            confirmButtonColor: '#1c1c1c',
+            cancelButtonColor: '#8a8a8a',
             confirmButtonText: 'Ya, Beli!',
-            cancelButtonText: 'Batal',
-            background: '#1a1a2e',
-            color: '#ffffff',
-            backdrop: 'rgba(0,0,0,0.8)',
-            iconColor: '#f5a623'
+            cancelButtonText: 'Batal'
         }).then((result) => {
             if (result.isConfirmed) {
                 window.location.href = '/product/purchase/' + productId + '/' + userId;
@@ -1581,9 +894,9 @@
             var distance = flashEndTime - now;
 
             if (distance < 0) {
-                document.getElementById('flashCountdown').innerHTML = 
-                    '<div style="color: #ff6b6b; font-weight: 700; text-align:center; width:100%; padding:20px; background:rgba(255,0,0,0.1); border-radius:16px; border:1px solid rgba(255,0,0,0.2);">' +
-                    '<i class="fas fa-exclamation-triangle"></i> Flash Sale Telah Berakhir!' +
+                document.getElementById('flashCountdown').innerHTML =
+                    '<div style="color: #fff; font-weight: 600; text-align:center; width:100%; padding:18px; background:rgba(255,255,255,0.08); border-radius:6px; border:1px solid rgba(255,255,255,0.15);">' +
+                    '<i class="fas fa-exclamation-triangle"></i> Flash Sale Telah Berakhir' +
                     '</div>';
                 return;
             }
